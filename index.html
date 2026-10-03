@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="de" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teilbarkeit-Spaß für die 6. Klasse</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Fredoka', 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0abfc 0%, #a855f7 50%, #6366f1 100%);
+            min-height: 100vh;
+        }
+        .bouncing {
+            animation: bounce 1.5s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(-5%); animation-timing-function: cubic-bezier(0.8,0,1,1); }
+            50% { transform: none; animation-timing-function: cubic-bezier(0,0,0.2,1); }
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col items-center justify-start p-4 text-slate-800">
+
+    <header class="w-full max-w-2xl bg-white/90 backdrop-blur-md shadow-xl rounded-3xl p-6 mb-6 text-center border-4 border-purple-300">
+        <div class="flex justify-between items-center mb-2">
+            <span id="level-badge" class="bg-yellow-400 text-yellow-900 font-bold px-3 py-1 rounded-full text-sm shadow-sm">Level 1: Meisterdetektiv</span>
+            <div class="flex items-center gap-2">
+                <span class="text-xl">⭐</span>
+                <span id="score-display" class="font-bold text-xl text-purple-700">0 Punkte</span>
+            </div>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-purple-800 tracking-wide mb-1">🕵️‍♂️ Die Teilbarkeits-Detektive!</h1>
+        <p class="text-sm sm:text-base text-purple-600 font-medium">Teilbarkeit, Teiler, Vielfache, ggT & kgV für Mathe-Profis! (Klasse 6)</p>
+    </header>
+
+    <main id="app-container" class="w-full max-w-2xl bg-white/95 backdrop-blur-md shadow-2xl rounded-3xl p-6 sm:p-8 flex flex-col items-center border-4 border-indigo-200">
+
+        <!-- Welcome / Mode Selection Screen -->
+        <div id="screen-menu" class="w-full flex flex-col items-center text-center">
+            <div class="text-6xl mb-4 bouncing">🧩🔢🎉</div>
+            <h2 class="text-2xl font-bold text-indigo-900 mb-3">Wähle dein Mathe-Abenteuer!</h2>
+            <p class="text-gray-600 mb-6 text-sm sm:text-base">Lerne die Regeln, teste dein Wissen bei Definitionen oder spiele im Detektiv-Quiz & Teiler-Fabrik Modus!</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+                <button onclick="app.startRules()" class="bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold p-4 rounded-2xl shadow-lg transform transition active:scale-95 flex items-center justify-center gap-3 text-lg">
+                    <span>📖</span> Regeln & Lexikon
+                </button>
+                <button onclick="app.startDefinitionQuiz()" class="bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-bold p-4 rounded-2xl shadow-lg transform transition active:scale-95 flex items-center justify-center gap-3 text-lg">
+                    <span>🧠</span> Begriffs- & Definitionen-Quiz (Neu!)
+                </button>
+                <button onclick="app.startQuiz()" class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold p-4 rounded-2xl shadow-lg transform transition active:scale-95 flex items-center justify-center gap-3 text-lg">
+                    <span>🎮</span> Zahlen-Schnappt-Jagd
+                </button>
+                <button onclick="app.startTeilerFabrik()" class="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold p-4 rounded-2xl shadow-lg transform transition active:scale-95 flex items-center justify-center gap-3 text-lg">
+                    <span>🏭</span> Teiler- & Vielfachen-Fabrik
+                </button>
+            </div>
+        </div>
+
+        <!-- Rules Screen -->
+        <div id="screen-rules" class="w-full hidden flex flex-col items-center">
+            <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2"><span>📜</span> Mathe-Wissen für Klasse 6</h2>
+            
+            <div class="w-full space-y-3 max-h-[60vh] overflow-y-auto pr-2 mb-6 text-left">
+                <!-- Basic Divisibility -->
+                <div class="bg-purple-50 border-2 border-purple-200 p-4 rounded-2xl">
+                    <h3 class="font-bold text-purple-900 text-lg">Teilbarkeit (Teilbarkeitsregeln) ✌️</h3>
+                    <p class="text-sm text-purple-700"><strong>Durch 2:</strong> Endziffer ist gerade (0, 2, 4, 6, 8).<br><strong>Durch 3 & 9:</strong> Quersumme ist durch 3 bzw. 9 teilbar.<br><strong>Durch 4:</strong> Die letzten beiden Ziffern bilden eine Zahl im 4er-Reihen.<br><strong>Durch 5:</strong> Endziffer ist 0 oder 5.<br><strong>Durch 10:</strong> Endziffer ist 0.</p>
+                </div>
+
+                <!-- Teiler und Vielfache -->
+                <div class="bg-blue-50 border-2 border-blue-200 p-4 rounded-2xl">
+                    <h3 class="font-bold text-blue-900 text-lg">Teiler ($T$) & Vielfache ($V$) 🔗</h3>
+                    <p class="text-sm text-blue-700"><strong>Teiler:</strong> Zahlen, durch die eine Zahl ohne Rest teilbar ist.<br><em>Beispiel:</em> $T_{12} = \{1, 2, 3, 4, 6, 12\}$.<br><strong>Vielfache:</strong> Das Produkt aus der Zahl und $1, 2, 3, \dots$<br><em>Beispiel:</em> $V_4 = \{4, 8, 12, 16, 20, \dots\}$.</p>
+                </div>
+
+                <!-- Primzahlen -->
+                <div class="bg-pink-50 border-2 border-pink-200 p-4 rounded-2xl">
+                    <h3 class="font-bold text-pink-900 text-lg">Primzahlen 🌟</h3>
+                    <p class="text-sm text-pink-700">Eine Primzahl ist eine Zahl, die <strong>genau zwei Teiler</strong> hat: die 1 und sich selbst.<br><em>Beispiele:</em> 2, 3, 5, 7, 11, 13, 17, 19... (Wichtig: Die 1 ist keine Primzahl!)</p>
+                </div>
+
+                <!-- ggT -->
+                <div class="bg-emerald-50 border-2 border-emerald-200 p-4 rounded-2xl">
+                    <h3 class="font-bold text-emerald-900 text-lg">Größter Gemeinsamer Teiler (ggT) 🏆</h3>
+                    <p class="text-sm text-emerald-700">Der ggT von zwei Zahlen ist die <strong>größte ganze Zahl</strong>, die beide Zahlen ohne Rest teilt.<br><em>Beispiel:</em> ggT(12, 18) = 6.</p>
+                </div>
+
+                <!-- kgV -->
+                <div class="bg-amber-50 border-2 border-amber-200 p-4 rounded-2xl">
+                    <h3 class="font-bold text-amber-900 text-lg">Kleinstes Gemeinsames Vielfaches (kgV) ⚡</h3>
+                    <p class="text-sm text-amber-700">Das kgV ist die <strong>kleinste gemeinsame Zahl</strong> in den Vielfachen-Reihen zweier Zahlen.<br><em>Beispiel:</em> kgV(4, 6) = 12.</p>
+                </div>
+            </div>
+
+            <button onclick="app.showMenu()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-2xl shadow-lg transition">
+                🔙 Zurück zum Menü
+            </button>
+        </div>
+
+        <!-- Definition Quiz Screen -->
+        <div id="screen-def-quiz" class="w-full hidden flex flex-col items-center">
+            <div class="w-full flex justify-between items-center mb-4 text-sm font-semibold text-gray-500">
+                <span id="def-progress">Definition-Frage 1 von 5</span>
+                <span id="def-score" class="text-purple-700 font-bold">Punkte: 0</span>
+            </div>
+
+            <div class="bg-gradient-to-br from-violet-50 to-purple-50 border-4 border-dashed border-purple-300 w-full p-6 rounded-3xl text-center mb-6 shadow-inner">
+                <p id="def-question-title" class="text-xs font-bold text-purple-600 uppercase tracking-wider mb-2">Begriffs-Definition</p>
+                <div id="def-question-text" class="text-lg sm:text-xl font-bold text-purple-900 my-3">Was versteht man unter einer Primzahl?</div>
+            </div>
+
+            <div id="def-options" class="grid grid-cols-1 gap-3 w-full mb-4">
+                <!-- Dynamically filled options -->
+            </div>
+            
+            <button onclick="app.showMenu()" class="text-gray-500 hover:text-gray-700 text-sm font-semibold mt-2">Zurück zum Menü</button>
+        </div>
+
+        <!-- Quiz / Game Screen -->
+        <div id="screen-quiz" class="w-full hidden flex flex-col items-center">
+            <div class="w-full flex justify-between items-center mb-4 text-sm font-semibold text-gray-500">
+                <span id="quiz-progress">Frage 1 von 5</span>
+                <span id="timer-display" class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full">⏱️ 30s</span>
+            </div>
+
+            <div class="bg-gradient-to-br from-indigo-50 to-purple-50 border-4 border-dashed border-purple-300 w-full p-6 rounded-3xl text-center mb-6 shadow-inner">
+                <p id="challenge-question" class="text-lg font-bold text-purple-900 mb-2">Ist diese Zahl teilbar?</p>
+                <div id="target-number" class="text-5xl font-black text-indigo-600 tracking-wider my-4">42</div>
+                <p id="challenge-rule" class="text-sm text-purple-700 font-medium bg-white/80 py-2 px-4 rounded-xl inline-block shadow-sm">Frage: Ist sie durch 3 teilbar?</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 w-full mb-4">
+                <button onclick="app.answerQuiz(true)" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xl font-bold p-4 rounded-2xl shadow-lg transform transition active:scale-95 flex items-center justify-center gap-2">
+                    ✅ JA! (Ja, stimmt)
+                </button>
+                <button onclick="app.answerQuiz(false)" class="bg-rose-500 hover:bg-rose-600 text-white text-xl font-bold p-4 rounded-2xl shadow-lg transform transition active:scale-95 flex items-center justify-center gap-2">
+                    ❌ NEIN! (Falsch)
+                </button>
+            </div>
+            
+            <button onclick="app.showMenu()" class="text-gray-500 hover:text-gray-700 text-sm font-semibold mt-2">Abbrechen</button>
+        </div>
+
+        <!-- Teiler-Fabrik Mini-Game Screen -->
+        <div id="screen-fab" class="w-full hidden flex flex-col items-center">
+            <div class="w-full flex justify-between items-center mb-2 text-sm font-semibold text-gray-500">
+                <span id="fab-progress">Fabrik-Aufgabe 1 von 5</span>
+                <span id="fab-score" class="text-purple-700 font-bold">Punkte: 0</span>
+            </div>
+
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-4 border-dashed border-amber-300 w-full p-6 rounded-3xl text-center mb-4 shadow-inner">
+                <p id="fab-task-title" class="text-lg font-bold text-amber-900 mb-1">Fabrik-Auftrag</p>
+                <div id="fab-target" class="text-4xl font-black text-amber-600 tracking-wider my-2">ggT(12, 18)</div>
+                <p id="fab-instruction" class="text-xs sm:text-sm text-amber-700 font-medium">Finde das richtige Ergebnis!</p>
+            </div>
+
+            <!-- Options Grid -->
+            <div id="fab-options" class="grid grid-cols-2 gap-3 w-full mb-4">
+                <!-- Dynamically filled -->
+            </div>
+
+            <button onclick="app.showMenu()" class="text-gray-500 hover:text-gray-700 text-sm font-semibold mt-2">Zurück zum Menü</button>
+        </div>
+
+        <!-- Result / Feedback Modal Screen -->
+        <div id="screen-feedback" class="w-full hidden flex flex-col items-center text-center py-6">
+            <div id="feedback-icon" class="text-7xl mb-3">🎉</div>
+            <h2 id="feedback-title" class="text-2xl font-bold text-indigo-900 mb-2">Richtig!</h2>
+            <p id="feedback-desc" class="text-gray-600 mb-6 text-sm sm:text-base px-4">Du hast das Rätsel super gelöst und extra Punkte gesammelt!</p>
+            
+            <button id="feedback-next-btn" onclick="app.nextQuizStep()" class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold py-3 px-8 rounded-2xl shadow-lg transition text-lg">
+                Nächste Herausforderung 🚀
+            </button>
+        </div>
+
+    </main>
+
+    <footer class="mt-6 text-white/80 text-xs text-center font-medium">
+        Gemacht für clevere Mathe-Köpfe der 6. Klasse! 💡
+    </footer>
+
+    <!-- Custom Message Box Container -->
+    <div id="custom-msg-box" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl border-4 border-purple-300">
+            <div id="msg-icon" class="text-5xl mb-3">💡</div>
+            <h3 id="msg-title" class="text-xl font-bold text-purple-900 mb-2">Hinweis</h3>
+            <p id="msg-text" class="text-gray-600 mb-6 text-sm">Nachrichttext...</p>
+            <button onclick="app.closeMessage()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-2xl shadow-md transition">Verstanden!</button>
+        </div>
+    </div>
+
+    <script>
+        class TeilbarkeitApp {
+            constructor() {
+                this.score = 0;
+                this.currentQuestionIndex = 0;
+                this.totalQuestions = 5;
+                this.currentDivisor = 2;
+                this.currentNumber = 12;
+                this.isCorrectAnswer = true;
+                this.timerInterval = null;
+                this.timeLeft = 25;
+                this.mode = 'quiz'; // 'quiz', 'fab', 'def'
+                this.fabStep = 0;
+                this.defStep = 0;
+            }
+
+            showMessage(title, text, icon = '💡') {
+                document.getElementById('msg-title').innerText = title;
+                document.getElementById('msg-text').innerText = text;
+                document.getElementById('msg-icon').innerText = icon;
+                document.getElementById('custom-msg-box').classList.remove('hidden');
+                document.getElementById('custom-msg-box').classList.add('flex');
+            }
+
+            closeMessage() {
+                document.getElementById('custom-msg-box').classList.remove('flex');
+                document.getElementById('custom-msg-box').classList.add('hidden');
+            }
+
+            showScreen(screenId) {
+                ['screen-menu', 'screen-rules', 'screen-def-quiz', 'screen-quiz', 'screen-fab', 'screen-feedback'].forEach(id => {
+                    document.getElementById(id).classList.add('hidden');
+                });
+                document.getElementById(screenId).classList.remove('hidden');
+            }
+
+            startRules() {
+                this.showScreen('screen-rules');
+            }
+
+            showMenu() {
+                clearInterval(this.timerInterval);
+                this.showScreen('screen-menu');
+            }
+
+            startDefinitionQuiz() {
+                this.mode = 'def';
+                this.defStep = 0;
+                this.score = 0;
+                this.updateScoreDisplay();
+                this.showScreen('screen-def-quiz');
+                this.loadDefQuestion();
+            }
+
+            loadDefQuestion() {
+                this.defStep++;
+                if (this.defStep > 5) {
+                    this.finishGame();
+                    return;
+                }
+
+                document.getElementById('def-progress').innerText = `Definition-Frage ${this.defStep} von 5`;
+                document.getElementById('def-score').innerText = `Punkte: ${this.score}`;
+
+                const questions = [
+                    {
+                        title: "Was ist eine Primzahl?",
+                        text: "Welche Aussage beschreibt eine Primzahl am besten?",
+                        correct: "Eine Zahl, die genau zwei verschiedene Teiler hat: 1 und sich selbst.",
+                        options: [
+                            "Eine Zahl, die nur durch 2 teilbar ist.",
+                            "Eine Zahl, die genau zwei verschiedene Teiler hat: 1 und sich selbst.",
+                            "Eine ungerade Zahl größer als 1.",
+                            "Alle Zahlen, die im Einmaleins vorkommen."
+                        ]
+                    },
+                    {
+                        title: "Was bedeutet 'Teiler' (T)?",
+                        text: "Was verstehen wir unter einem Teiler einer Zahl $n$?",
+                        correct: "Eine Zahl, durch die man $n$ ohne Rest teilen kann.",
+                        options: [
+                            "Eine Zahl, durch die man $n$ ohne Rest teilen kann.",
+                            "Das Ergebnis einer Divisionsaufgabe.",
+                            "Eine Zahl, die immer größer als $n$ ist.",
+                            "Der Rest beim Teilen."
+                        ]
+                    },
+                    {
+                        title: "Was ist ein 'Vielfaches' (V)?",
+                        text: "Wie erhält man die Vielfachen einer Zahl?",
+                        correct: "Indem man die Zahl mit 1, 2, 3, 4... multipliziert.",
+                        options: [
+                            "Indem man die Zahl durch 2 teilt.",
+                            "Indem man die Quersumme berechnet.",
+                            "Indem man die Zahl mit 1, 2, 3, 4... multipliziert.",
+                            "Indem man alle Teiler addiert."
+                        ]
+                    },
+                    {
+                        title: "Was bedeutet ggT?",
+                        text: "Wofür steht die Abkürzung ggT bei zwei Zahlen?",
+                        correct: "Größter Gemeinsamer Teiler",
+                        options: [
+                            "Größter Gemeinsamer Teiler",
+                            "Größtes Gemeinsames Vielfaches",
+                            "Gleicher Ganzzahliger Teiler",
+                            "Grundlegender Ganzer Test"
+                        ]
+                    },
+                    {
+                        title: "Was bedeutet kgV?",
+                        text: "Wofür steht die Abkürzung kgV bei zwei Zahlen?",
+                        correct: "Kleinstes Gemeinsames Vielfaches",
+                        options: [
+                            "Kleinster Gemeinsamer Teiler",
+                            "Kleinstes Gemeinsames Vielfaches",
+                            "Kurzer Gemeinsamer Verteilungsfaktor",
+                            "Komplexer Ganzer Vielfachwert"
+                        ]
+                    }
+                ];
+
+                const q = questions[this.defStep - 1];
+                document.getElementById('def-question-title').innerText = q.title;
+                document.getElementById('def-question-text').innerText = q.text;
+
+                // Shuffle options
+                let shuffledOptions = [...q.options];
+                shuffledOptions.sort(() => Math.random() - 0.5);
+
+                const container = document.getElementById('def-options');
+                container.innerHTML = '';
+                shuffledOptions.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = "bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold p-4 rounded-2xl shadow-sm transition text-left text-sm sm:text-base border-2 border-purple-300";
+                    btn.innerText = opt;
+                    btn.onclick = () => this.answerDefinition(opt === q.correct, q.correct);
+                    container.appendChild(btn);
+                });
+            }
+
+            answerDefinition(correct, correctText) {
+                if (correct) {
+                    this.score += 20;
+                    this.showFeedback(true, "Richtig! Perfekt verstanden.");
+                } else {
+                    this.showFeedback(false, `Leider falsch! Die richtige Antwort lautet:\n"${correctText}"`);
+                }
+            }
+
+            startQuiz() {
+                this.mode = 'quiz';
+                this.score = 0;
+                this.currentQuestionIndex = 0;
+                this.updateScoreDisplay();
+                this.showScreen('screen-quiz');
+                this.loadNewQuestion();
+            }
+
+            startTeilerFabrik() {
+                this.mode = 'fab';
+                this.fabStep = 0;
+                this.score = 0;
+                this.updateScoreDisplay();
+                this.showScreen('screen-fab');
+                this.loadFabQuestion();
+            }
+
+            updateScoreDisplay() {
+                document.getElementById('score-display').innerText = `${this.score} Punkte`;
+                if(this.score >= 60) {
+                    document.getElementById('level-badge').innerText = '👑 Mathe-Genie';
+                } else if(this.score >= 30) {
+                    document.getElementById('level-badge').innerText = '⭐ Zahlen-Experte';
+                } else {
+                    document.getElementById('level-badge').innerText = '🕵️‍♂️ Meisterdetektiv';
+                }
+            }
+
+            loadNewQuestion() {
+                clearInterval(this.timerInterval);
+                this.timeLeft = 25;
+                this.updateTimerDisplay();
+
+                this.currentQuestionIndex++;
+                if (this.currentQuestionIndex > this.totalQuestions) {
+                    this.finishGame();
+                    return;
+                }
+
+                document.getElementById('quiz-progress').innerText = `Frage ${this.currentQuestionIndex} von ${this.totalQuestions}`;
+
+                const divisors = [2, 3, 4, 5, 9, 10];
+                this.currentDivisor = divisors[Math.floor(Math.random() * divisors.length)];
+                this.isCorrectAnswer = Math.random() >= 0.5;
+
+                if (this.isCorrectAnswer) {
+                    const multiplier = Math.floor(Math.random() * 85) + 5;
+                    this.currentNumber = this.currentDivisor * multiplier;
+                } else {
+                    do {
+                        this.currentNumber = Math.floor(Math.random() * 950) + 12;
+                    } while (this.currentNumber % this.currentDivisor === 0);
+                }
+
+                document.getElementById('target-number').innerText = this.currentNumber;
+                document.getElementById('challenge-rule').innerText = `Frage: Ist ${this.currentNumber} durch ${this.currentDivisor} teilbar?`;
+
+                this.timerInterval = setInterval(() => {
+                    this.timeLeft--;
+                    this.updateTimerDisplay();
+                    if (this.timeLeft <= 0) {
+                        clearInterval(this.timerInterval);
+                        this.handleTimeout();
+                    }
+                }, 1000);
+            }
+
+            updateTimerDisplay() {
+                document.getElementById('timer-display').innerText = `⏱️️ ${this.timeLeft}s`;
+            }
+
+            handleTimeout() {
+                this.showFeedback(false, "⏰ Die Zeit ist um! Keine Punkte für diese Runde.");
+            }
+
+            gcd(a, b) {
+                return b === 0 ? a : this.gcd(b, a % b);
+            }
+
+            lcm(a, b) {
+                return (a * b) / this.gcd(a, b);
+            }
+
+            loadFabQuestion() {
+                this.fabStep++;
+                if (this.fabStep > 5) {
+                    this.finishGame();
+                    return;
+                }
+
+                document.getElementById('fab-progress').innerText = `Fabrik-Aufgabe ${this.fabStep} von 5`;
+                document.getElementById('fab-score').innerText = `Punkte: ${this.score}`;
+
+                const type = Math.floor(Math.random() * 4);
+                let title = "";
+                let instruction = "";
+                let targetText = "";
+                let correctAnswer = 0;
+                let wrongOptions = [];
+
+                if (type === 0) {
+                    const a = [12, 18, 24, 30, 16, 20][Math.floor(Math.random() * 6)];
+                    const b = [8, 12, 15, 18, 24, 30][Math.floor(Math.random() * 6)];
+                    correctAnswer = this.gcd(a, b);
+                    title = "Größter Gemeinsamer Teiler (ggT)";
+                    targetText = `ggT(${a}, ${b})`;
+                    instruction = "Welches ist der größte gemeinsame Teiler?";
+                    wrongOptions = [correctAnswer + 1, Math.max(1, correctAnswer - 2), correctAnswer + 2].filter(x => x > 0 && x !== correctAnswer);
+                } else if (type === 1) {
+                    const a = [2, 3, 4, 5, 6][Math.floor(Math.random() * 5)];
+                    const b = [3, 4, 5, 6, 8][Math.floor(Math.random() * 5)];
+                    correctAnswer = this.lcm(a, b);
+                    title = "Kleinstes Gemeinsames Vielfaches (kgV)";
+                    targetText = `kgV(${a}, ${b})`;
+                    instruction = "Welches ist das kleinste gemeinsame Vielfache?";
+                    wrongOptions = [correctAnswer + a, Math.max(2, correctAnswer - 3), correctAnswer * 2].filter(x => x > 0 && x !== correctAnswer);
+                } else if (type === 2) {
+                    const num = [12, 16, 18, 20, 24][Math.floor(Math.random() * 5)];
+                    let divisorsCount = 0;
+                    for(let i=1; i<=num; i++) { if(num % i === 0) divisorsCount++; }
+                    correctAnswer = divisorsCount;
+                    title = "Teiler-Anzahl";
+                    targetText = `Anzahl der Teiler von ${num}`;
+                    instruction = "Wie viele Teiler besitzt diese Zahl insgesamt?";
+                    wrongOptions = [correctAnswer + 1, Math.max(2, correctAnswer - 1), correctAnswer + 2].filter(x => x > 0 && x !== correctAnswer);
+                } else {
+                    const base = [3, 4, 6, 7, 8][Math.floor(Math.random() * 5)];
+                    const mult = Math.floor(Math.random() * 4) + 3;
+                    correctAnswer = base * mult;
+                    title = "Vielfachen-Check";
+                    targetText = `Ist in der Reihe von ${base}?`;
+                    instruction = "Welche Zahl ist ein Vielfaches von " + base + "?";
+                    wrongOptions = [correctAnswer + 1, correctAnswer - 1, correctAnswer + 2];
+                }
+
+                let options = [correctAnswer, ...wrongOptions.slice(0, 3)];
+                options.sort(() => Math.random() - 0.5);
+
+                document.getElementById('fab-task-title').innerText = title;
+                document.getElementById('fab-target').innerText = targetText;
+                document.getElementById('fab-instruction').innerText = instruction;
+
+                const optionsContainer = document.getElementById('fab-options');
+                optionsContainer.innerHTML = '';
+                options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = "bg-amber-500 hover:bg-amber-600 text-white text-xl font-bold p-4 rounded-2xl shadow-lg transform transition active:scale-95 flex items-center justify-center";
+                    btn.innerText = opt;
+                    btn.onclick = () => this.answerFab(opt === correctAnswer, correctAnswer);
+                    optionsContainer.appendChild(btn);
+                });
+            }
+
+            answerFab(correct, correctVal) {
+                if (correct) {
+                    this.score += 20;
+                    this.showFeedback(true, `Super gemacht! Die richtige Antwort war ${correctVal}.`);
+                } else {
+                    this.showFeedback(false, `Leider falsch! Die richtige Antwort wäre ${correctVal} gewesen.`);
+                }
+            }
+
+            answerQuiz(userChoice) {
+                clearInterval(this.timerInterval);
+                const correct = (userChoice === this.isCorrectAnswer);
+
+                let explanation = "";
+                const remainder = this.currentNumber % this.currentDivisor;
+                if (this.currentDivisor === 2) {
+                    explanation = remainder === 0 ? "Die Zahl ist gerade." : "Die Zahl ist ungerade.";
+                } else if (this.currentDivisor === 5) {
+                    explanation = remainder === 0 ? "Die Zahl endet auf 0 oder 5." : "Die Zahl endet weder auf 0 noch auf 5.";
+                } else if (this.currentDivisor === 10) {
+                    explanation = remainder === 0 ? "Die Zahl endet auf 0." : "Die Zahl endet nicht auf 0.";
+                } else if (this.currentDivisor === 3 || this.currentDivisor === 9) {
+                    const sum = String(this.currentNumber).split('').reduce((a, b) => parseInt(a) + parseInt(b), 0);
+                    explanation = `Die Quersumme ist ${sum}.`;
+                } else {
+                    explanation = remainder === 0 ? `Die letzten Ziffern sind durch 4 teilbar.` : `Die letzten Ziffern sind nicht durch 4 teilbar.`;
+                }
+
+                if (correct) {
+                    this.score += 10 + Math.max(0, this.timeLeft);
+                    this.updateScoreDisplay();
+                    this.showFeedback(true, `Richtig! ${this.currentNumber} ist ${this.isCorrectAnswer ? '' : 'nicht'} durch ${this.currentDivisor} teilbar. (${explanation})`);
+                } else {
+                    this.showFeedback(false, `Leider falsch! ${this.currentNumber} ist ${this.isCorrectAnswer ? 'sehr wohl' : 'nicht'} durch ${this.currentDivisor} teilbar. (${explanation})`);
+                }
+            }
+
+            showFeedback(isSuccess, messageText) {
+                const iconElem = document.getElementById('feedback-icon');
+                const titleElem = document.getElementById('feedback-title');
+                const descElem = document.getElementById('feedback-desc');
+                const nextBtn = document.getElementById('feedback-next-btn');
+
+                if (isSuccess) {
+                    iconElem.innerText = '🎉';
+                    titleElem.innerText = 'Genial! Richtig!';
+                    titleElem.className = 'text-2xl font-bold text-emerald-700 mb-2';
+                } else {
+                    iconElem.innerText = '💡';
+                    titleElem.innerText = 'Knapp daneben!';
+                    titleElem.className = 'text-2xl font-bold text-rose-700 mb-2';
+                }
+
+                descElem.innerText = messageText;
+
+                const isEnd = (this.mode === 'quiz' && this.currentQuestionIndex >= this.totalQuestions) || 
+                              (this.mode === 'fab' && this.fabStep >= 5) ||
+                              (this.mode === 'def' && this.defStep >= 5);
+
+                if (isEnd) {
+                    nextBtn.innerText = '🏆 Endergebnis anzeigen';
+                    nextBtn.onclick = () => this.showFinalScore();
+                } else {
+                    nextBtn.innerText = 'Nächste Aufgabe 🚀';
+                    nextBtn.onclick = () => {
+                        if (this.mode === 'quiz') {
+                            this.showScreen('screen-quiz');
+                            this.loadNewQuestion();
+                        } else if (this.mode === 'fab') {
+                            this.showScreen('screen-fab');
+                            this.loadFabQuestion();
+                        } else if (this.mode === 'def') {
+                            this.showScreen('screen-def-quiz');
+                            this.loadDefQuestion();
+                        }
+                    };
+                }
+
+                this.showScreen('screen-feedback');
+            }
+
+            finishGame() {
+                this.showFinalScore();
+            }
+
+            showFinalScore() {
+                let badgeMsg = "Du bist ein wahrer Zahlen-Detektiv!";
+                let icon = "🏆";
+                if(this.score >= 80) {
+                    icon = "🌟👑";
+                    badgeMsg = "Unglaublich! Du bist ein absolutes Mathe-Genie in Teilbarkeit, ggT & kgV!";
+                } else if(this.score < 30) {
+                    icon = "💪";
+                    badgeMsg = "Übung macht den Meister! Schau dir noch einmal die Regeln an.";
+                }
+
+                const feedbackIcon = document.getElementById('feedback-icon');
+                const feedbackTitle = document.getElementById('feedback-title');
+                const feedbackDesc = document.getElementById('feedback-desc');
+                const nextBtn = document.getElementById('feedback-next-btn');
+
+                feedbackIcon.innerText = icon;
+                feedbackTitle.innerText = "Spiel beendet! 🎉";
+                feedbackTitle.className = 'text-2xl font-bold text-purple-900 mb-2';
+                feedbackDesc.innerHTML = `Du hast insgesamt <strong class="text-purple-700 text-xl">${this.score} Punkte</strong> erreicht!<br><br>${badgeMsg}`;
+                nextBtn.innerText = "🔄 Zum Hauptmenü";
+                nextBtn.onclick = () => { this.showMenu(); };
+
+                this.showScreen('screen-feedback');
+            }
+        }
+
+        const app = new TeilbarkeitApp();
+    </script>
+</body>
+</html>
